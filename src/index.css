@@ -1,0 +1,40 @@
+/* Basic styles and masonry grid */
+:root{ --bg:#fff; --muted:#666 }
+body{ font-family: Inter, sans-serif; margin:0; background:var(--bg); color:#111 }
+.nav{ display:flex; justify-content:space-between; align-items:center; padding:12px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.06) }
+.brand{ font-weight:700; font-size:18px }
+.nav-links a{ margin-left:12px }
+.main{ padding:20px }
+.footer{ padding:12px 20px; text-align:center; color:var(--muted) }
+.controls{ display:flex; gap:8px; margin-bottom:12px }
+.controls input, .controls select{ padding:8px; border:1px solid #ddd; border-radius:6px }
+
+.masonry{
+  column-count:3;
+  column-gap:12px;
+}
+@media (max-width:900px){ .masonry{ column-count:2 } }
+@media (max-width:600px){ .masonry{ column-count:1 } }
+
+.card{ break-inside: avoid; margin-bottom:12px; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,0.06) }
+.card-img{ width:100%; padding-top:75%; background-size:cover; background-position:center }
+.card-body{ padding:10px }
+.card-body h4{ margin:0 0 6px 0 }
+.meta{ color:var(--muted); font-size:13px }
+
+.post-detail .detail-grid{ display:grid; grid-template-columns: 1fr 360px; gap:18px }
+@media (max-width:900px){ .post-detail .detail-grid{ grid-template-columns: 1fr } }
+.detail-image{ width:100%; border-radius:8px }
+.detail-info .actions{ display:flex; gap:8px; margin-top:10px }
+.btn{ background:#111; color:#fff; padding:8px 12px; border-radius:6px; text-decoration:none }
+
+.admin-form, .contact-form, .booking-form{ display:flex; flex-direction:column; gap:8px; max-width:480px }
+input[type=file]{ padding:6px }
+.status{ margin-top:10px; color:var(--muted) }
+
+/* NOTES:
+- Backend endpoints must be implemented (e.g., /posts, /contacts, /bookings). Use PostgreSQL on server side.
+- For Cloudinary, set REACT_APP_CLOUDINARY_NAME and REACT_APP_CLOUDINARY_PRESET in .env
+- This project uses localStorage for likes. Replace with a proper user auth + DB if needed.
+- Optional: add pagination/infinite scroll, admin auth, image optimization.
+*/
